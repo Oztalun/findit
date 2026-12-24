@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, Navigate, Route, Routes } from 'react-router-dom'
+import CancelAlertPage from './pages/CancelAlertPage.jsx'
 import ItemPage from './pages/ItemPage.jsx'
 import ResultsPage from './pages/ResultsPage.jsx'
 import SearchPage from './pages/SearchPage.jsx'
@@ -18,6 +19,7 @@ export default function App() {
           <Route path="/" element={<SearchPage search={search} onResult={setSearch} />} />
           <Route path="/results" element={<ResultsPage search={search} />} />
           <Route path="/items/:atcId/:fdSn" element={<ItemPage hasSearch={search !== null} />} />
+          <Route path="/alerts/cancel/:token" element={<CancelAlertPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
