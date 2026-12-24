@@ -131,7 +131,7 @@
 - `python manage.py load_sample`: 샘플 XML과 샘플 사진을 적재한다. 키와 네트워크 없이(모델 다운로드 제외) 동작하고, 여러 번 실행해도 중복이 없다.
 - `python manage.py sync_items`: 분류, 지역 코드별로 목록을 호출하고, 새 항목만 상세 호출, 사진 저장, 임베딩, 알림 매칭을 한다. 만료된 알림은 삭제한다. 키가 없으면 안내 메시지를 내고 끝낸다. `--interval 분` 옵션으로 반복한다.
 - 샘플 모드에서 알림을 시연할 수 있도록 `load_sample`도 새 항목에 알림 매칭을 실행한다.
-- 알림은 유사도가 `ALERT_SIMILARITY_THRESHOLD`(임시 기본값 0.85) 이상일 때, 항목당 한 번만 보낸다.
+- 알림은 유사도가 `ALERT_SIMILARITY_THRESHOLD`(임시 기본값 0.88, 근거는 backend/README.md) 이상일 때, 항목당 한 번만 보낸다.
 - 메일에는 `{FRONTEND_URL}/items/{atc_id}/{fd_sn}`과 `{FRONTEND_URL}/alerts/cancel/{token}` 링크를 넣는다. `FRONTEND_URL` 기본값은 `http://localhost:5173`.
 - `.env` 항목(`backend/.env.example`): `POLICE_API_KEY`, `DJANGO_SECRET_KEY`, `FRONTEND_URL`, `ALERT_SIMILARITY_THRESHOLD`, `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_USE_TLS`, `DEFAULT_FROM_EMAIL`. `EMAIL_HOST`가 없으면 콘솔 출력.
 
