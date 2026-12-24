@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Made-up sample data. Not real police records. -->
+<response>
+  <header><resultCode>00</resultCode><resultMsg>NORMAL SERVICE.</resultMsg></header>
+  <body>
+    <items>
+      <item><atcId>S2026120800000004</atcId><fdSn>1</fdSn><fdPrdtNm>파란색 백팩</fdPrdtNm><clrNm>블루(파랑)</clrNm><fdYmd>2026-12-08</fdYmd><depPlace>서울관악경찰서</depPlace><fdFilePathImg>04.jpg</fdFilePathImg></item>
+    </items>
+  </body>
+</response>

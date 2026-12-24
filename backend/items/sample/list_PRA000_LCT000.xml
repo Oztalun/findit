@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Made-up sample data. Not real police records. -->
+<response>
+  <header><resultCode>00</resultCode><resultMsg>NORMAL SERVICE.</resultMsg></header>
+  <body>
+    <items>
+      <item><atcId>S2026121200000005</atcId><fdSn>1</fdSn><fdPrdtNm>빨간색 백팩</fdPrdtNm><clrNm>레드(빨강)</clrNm><fdYmd>2026-12-12</fdYmd><depPlace>부산해운대경찰서</depPlace><fdFilePathImg>05.jpg</fdFilePathImg></item>
+    </items>
+  </body>
+</response>
