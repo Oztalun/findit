@@ -5,3 +5,8 @@ __pycache__/
 server/data/
 .bkit/
 server/models/
+node_modules/
+dist/
+*.sqlite3
+backend/media/
+backend/data/
