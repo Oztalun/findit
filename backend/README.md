@@ -31,7 +31,7 @@ Linux 서버에서 CPU만 쓸 때는 `pip install torch torchvision --index-url 
 
 `load_sample`과 `sync_items`는 새로 저장한 습득물마다 알림을 비교하고, 유사도가 `ALERT_SIMILARITY_THRESHOLD`(기본 0.88) 이상이면 메일을 보냅니다.
 
-`.env`에 `EMAIL_HOST`가 없으면 메일 내용을 명령을 실행한 콘솔에 출력합니다. 콘솔 출력의 한글 본문은 base64로 보일 수 있습니다. 실제 발송은 `EMAIL_*` 값을 채웁니다.
+`.env`에 `EMAIL_HOST`가 없으면 메일 내용을 명령을 실행한 콘솔에 출력합니다. 제목, 받는 사람, 본문을 평문으로 출력하므로 상세·해지 링크를 바로 열 수 있습니다. 실제 발송은 `EMAIL_*` 값을 채웁니다.
 
 알림은 이미 저장된 습득물과는 비교하지 않습니다. 샘플로 시연하려면 아래 순서를 따릅니다.
 
