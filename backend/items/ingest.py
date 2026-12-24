@@ -92,10 +92,12 @@ def ingest_record(client, record, category, region):
     return item
 
 
-def collect(client, start=None, end=None):
+def collect(client, start=None, end=None, on_new=None):
     """Fetch every category/region pair and return the newly stored items.
 
-    A failing pair is logged and skipped. Raises only if every pair failed.
+    on_new is called for each item right after it is stored, so a later failure
+    cannot lose it. A failing pair is logged and skipped. Raises only if every
+    pair failed.
     """
     from .codes import CATEGORIES, REGIONS
 
@@ -108,6 +110,8 @@ def collect(client, start=None, end=None):
                     item = ingest_record(client, record, category, region)
                     if item:
                         created.append(item)
+                        if on_new:
+                            on_new(item)
             except PoliceApiError as error:
                 logger.warning("List failed for %s/%s: %s", category, region, error)
                 failures.append(error)
