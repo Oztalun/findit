@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Made-up sample data. Not real police records. -->
+<response>
+  <header><resultCode>00</resultCode><resultMsg>NORMAL SERVICE.</resultMsg></header>
+  <body>
+    <items>
+      <item><atcId>S2026120100000001</atcId><fdSn>1</fdSn><fdPrdtNm>검정색 반지갑</fdPrdtNm><clrNm>블랙(검정)</clrNm><fdYmd>2026-12-01</fdYmd><depPlace>서울마포경찰서</depPlace><fdFilePathImg>01.jpg</fdFilePathImg></item>
+      <item><atcId>S2026120500000002</atcId><fdSn>1</fdSn><fdPrdtNm>갈색 지갑</fdPrdtNm><clrNm>갈색</clrNm><fdYmd>2026-12-05</fdYmd><depPlace>서울서대문경찰서</depPlace><fdFilePathImg>02.jpg</fdFilePathImg></item>
+    </items>
+  </body>
+</response>

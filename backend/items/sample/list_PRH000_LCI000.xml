@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Made-up sample data. Not real police records. -->
+<response>
+  <header><resultCode>00</resultCode><resultMsg>NORMAL SERVICE.</resultMsg></header>
+  <body>
+    <items>
+      <item><atcId>S2026121000000003</atcId><fdSn>1</fdSn><fdPrdtNm>빨간 지갑</fdPrdtNm><clrNm>레드(빨강)</clrNm><fdYmd>2026-12-10</fdYmd><depPlace>수원남부경찰서</depPlace><fdFilePathImg>03.jpg</fdFilePathImg></item>
+    </items>
+  </body>
+</response>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Made-up sample data. Not real police records. -->
+<response>
+  <header><resultCode>00</resultCode><resultMsg>NORMAL SERVICE.</resultMsg></header>
+  <body>
+    <items>
+      <item><atcId>S2026120300000007</atcId><fdSn>1</fdSn><fdPrdtNm>은색 휴대폰</fdPrdtNm><clrNm>실버(은)</clrNm><fdYmd>2026-12-03</fdYmd><depPlace>인천남동경찰서</depPlace><fdFilePathImg>07.jpg</fdFilePathImg></item>
+    </items>
+  </body>
+</response>

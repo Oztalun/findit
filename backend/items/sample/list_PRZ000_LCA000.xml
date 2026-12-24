@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Made-up sample data. Not real police records. -->
+<response>
+  <header><resultCode>00</resultCode><resultMsg>NORMAL SERVICE.</resultMsg></header>
+  <body>
+    <items>
+      <item><atcId>S2026122000000009</atcId><fdSn>1</fdSn><fdPrdtNm>노란색 우산</fdPrdtNm><clrNm>옐로우(노랑)</clrNm><fdYmd>2026-12-20</fdYmd><depPlace>서울종로경찰서</depPlace><fdFilePathImg>09.jpg</fdFilePathImg></item>
+    </items>
+  </body>
+</response>

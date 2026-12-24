@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Made-up sample data. Not real police records. -->
+<response>
+  <header><resultCode>00</resultCode><resultMsg>NORMAL SERVICE.</resultMsg></header>
+  <body>
+    <items>
+      <item><atcId>S2026121800000008</atcId><fdSn>1</fdSn><fdPrdtNm>자동차 열쇠</fdPrdtNm><clrNm>블랙(검정)</clrNm><fdYmd>2026-12-18</fdYmd><depPlace>대전서부경찰서</depPlace><fdFilePathImg>08.jpg</fdFilePathImg></item>
+    </items>
+  </body>
+</response>
