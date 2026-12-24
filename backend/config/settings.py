@@ -60,3 +60,9 @@ REST_FRAMEWORK = {
 }
 
 POLICE_API_KEY = env("POLICE_API_KEY")
+EMBEDDER = "matching.clip.ClipEmbedder"
+
+# Keep uploads in memory so user photos are never written to disk.
+# The limit applies to the whole request: 3 photos of 10MB plus form fields.
+FILE_UPLOAD_MAX_MEMORY_SIZE = 31 * 1024 * 1024
+FILE_UPLOAD_HANDLERS = ["django.core.files.uploadhandler.MemoryFileUploadHandler"]

@@ -21,6 +21,10 @@ python manage.py load_sample  # 샘플 습득물 적재 (키 불필요, 반복 �
 python manage.py runserver    # http://localhost:8000
 ```
 
+`load_sample`과 검색을 처음 실행할 때 CLIP(`openai/clip-vit-base-patch32`) 가중치를 Hugging Face에서 내려받습니다. 그 뒤로는 캐시를 씁니다.
+
+Linux 서버에서 CPU만 쓸 때는 `pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu`를 먼저 실행하면 CUDA 패키지를 받지 않습니다.
+
 ## 실제 데이터 수집
 
 `.env`에 `POLICE_API_KEY`를 넣고 실행합니다.
@@ -38,6 +42,8 @@ python manage.py sync_items --interval 60    # 60분마다 반복
 ```bash
 python manage.py test
 ```
+
+테스트는 가짜 임베더를 써서 모델 다운로드 없이 돕니다.
 
 ## 아직 검증하지 않은 것
 

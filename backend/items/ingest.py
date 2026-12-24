@@ -8,6 +8,9 @@ from datetime import date
 from django.core.files.base import ContentFile
 from PIL import Image, ImageOps
 
+from matching.embedder import embed
+from matching.similarity import to_blob
+
 from .models import FoundItem
 from .police import PoliceApiError
 
@@ -77,6 +80,8 @@ def ingest_record(client, record, category, region):
         except (PoliceApiError, OSError, Image.DecompressionBombError) as error:
             logger.warning("No photo for %s-%s: %s", atc_id, fd_sn, error)
         else:
+            with Image.open(io.BytesIO(photo)) as image:
+                item.embedding = to_blob(embed(image))
             item.image.save(f"{atc_id}_{fd_sn}.jpg", ContentFile(photo), save=False)
     item.save()
     return item

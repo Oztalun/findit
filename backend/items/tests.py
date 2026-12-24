@@ -24,7 +24,9 @@ class TempMediaMixin:
         super().setUp()
         media = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, media, ignore_errors=True)
-        override = override_settings(MEDIA_ROOT=media, POLICE_API_KEY="")
+        override = override_settings(
+            MEDIA_ROOT=media, POLICE_API_KEY="", EMBEDDER="matching.fake.FakeEmbedder"
+        )
         override.enable()
         self.addCleanup(override.disable)
 
