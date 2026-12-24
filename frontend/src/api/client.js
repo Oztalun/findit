@@ -43,3 +43,13 @@ export const searchItems = (query) =>
 
 export const getItem = (atcId, fdSn) =>
   request(`/api/items/${encodeURIComponent(atcId)}/${encodeURIComponent(fdSn)}/`)
+
+export function createAlert(query, email) {
+  const form = searchForm(query)
+  form.append('email', email)
+  form.append('consent', 'true')
+  return request('/api/alerts/', { method: 'POST', body: form })
+}
+
+export const cancelAlert = (token) =>
+  request(`/api/alerts/${encodeURIComponent(token)}/`, { method: 'DELETE' })

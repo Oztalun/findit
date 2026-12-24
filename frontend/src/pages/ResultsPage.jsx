@@ -1,4 +1,5 @@
 import { Link, Navigate } from 'react-router-dom'
+import AlertForm from '../components/AlertForm.jsx'
 import ItemCard from '../components/ItemCard.jsx'
 
 export default function ResultsPage({ search }) {
@@ -20,6 +21,7 @@ export default function ResultsPage({ search }) {
       ) : (
         <p>조건에 맞는 습득물이 아직 없습니다. 습득물은 며칠 뒤에 등록되기도 합니다.</p>
       )}
+      <AlertForm query={search.query} />
       <Link to="/">조건 바꿔 다시 검색</Link>
     </>
   )

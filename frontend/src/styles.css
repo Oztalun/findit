@@ -56,3 +56,6 @@ button.secondary { background: #fff; color: var(--ink); border: 1px solid var(--
 dl div { display: grid; grid-template-columns: 6em 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
 dt { color: var(--muted); }
 dd { margin: 0; }
+.alert-box { border-top: 1px solid var(--line); margin-bottom: 16px; }
+.consent { display: flex; align-items: center; gap: 8px; min-height: 48px; margin-bottom: 8px; }
+.consent input { width: 20px; height: 20px; flex: none; }
