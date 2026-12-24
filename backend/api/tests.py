@@ -1,9 +1,10 @@
 from datetime import timedelta
-from io import BytesIO, StringIO
+from io import BytesIO, StringIO, TextIOWrapper
 from unittest import mock
 
 from django.core import mail
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.core.mail import send_mail
 from django.core.management import call_command
 from django.test import override_settings
 from django.utils import timezone
@@ -260,3 +261,17 @@ class AlertTests(TempMediaMixin, APITestCase):
             HTTP_ACCESS_CONTROL_REQUEST_METHOD="DELETE",
         )
         self.assertIn("DELETE", response["Access-Control-Allow-Methods"])
+
+
+@override_settings(MAILERS={"default": {"BACKEND": "api.mail.EmailBackend"}})
+class ConsoleMailTests(APITestCase):
+    def test_prints_readable_text_even_on_a_cp949_console(self):
+        link = "http://localhost:5173/alerts/cancel/" + "t" * 80
+        raw = BytesIO()
+        console = TextIOWrapper(raw, encoding="cp949", newline="")
+        with mock.patch("sys.stdout", console):
+            send_mail("[findit] 알림", f"물품명: 지갑 \U0001f45b\n{link}\n", None, ["a@example.com"])
+        console.flush()
+        output = raw.getvalue().decode("cp949")
+        for expected in ["제목: [findit] 알림", "받는 사람: a@example.com", "물품명: 지갑 ?", link]:
+            self.assertIn(expected, output)

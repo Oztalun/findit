@@ -41,9 +41,9 @@ npm run dev
 1. `backend/db.sqlite3`와 `backend/media/`가 있으면 지우고 `python manage.py migrate`
 2. `python manage.py runserver`, `npm run dev`
 3. 화면에서 검색(결과 0건), "알림 받기"로 신청
-4. 다른 터미널에서 `python manage.py load_sample` 실행. 메일이 그 콘솔에 출력된다(한글 본문은 base64로 보일 수 있다).
+4. 다른 터미널에서 `python manage.py load_sample` 실행. 메일의 제목, 받는 사람, 본문이 그 콘솔에 평문으로 출력된다.
 5. 다시 검색해 결과와 상세 화면 확인
-6. 메일의 해지 링크를 열어 해지 (콘솔에서 base64로 보이면 실제 SMTP를 설정해 메일로 확인하는 편이 쉽다)
+6. 콘솔에 출력된 메일의 해지 링크를 열어 해지
 
 ## 설정 (`backend/.env`)
 
