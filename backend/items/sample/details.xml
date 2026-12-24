@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Made-up sample data. Not real police records. -->
+<response>
+  <header><resultCode>00</resultCode><resultMsg>NORMAL SERVICE.</resultMsg></header>
+  <body>
+    <items>
+      <item><atcId>S2026120100000001</atcId><fdSn>1</fdSn><fdPlace>홍대입구역 인근</fdPlace><orgNm>서울마포경찰서</orgNm><tel>02-000-0000</tel><csteSteNm>보관중</csteSteNm><depPlace>서울마포경찰서</depPlace></item>
+      <item><atcId>S2026120500000002</atcId><fdSn>1</fdSn><fdPlace>신촌역 인근</fdPlace><orgNm>서울서대문경찰서</orgNm><tel>02-000-0000</tel><csteSteNm>보관중</csteSteNm><depPlace>서울서대문경찰서</depPlace></item>
+      <item><atcId>S2026121000000003</atcId><fdSn>1</fdSn><fdPlace>수원역 대합실</fdPlace><orgNm>수원남부경찰서</orgNm><tel>02-000-0000</tel><csteSteNm>보관중</csteSteNm><depPlace>수원남부경찰서</depPlace></item>
+      <item><atcId>S2026120800000004</atcId><fdSn>1</fdSn><fdPlace>서울대입구역</fdPlace><orgNm>서울관악경찰서</orgNm><tel>02-000-0000</tel><csteSteNm>보관중</csteSteNm><depPlace>서울관악경찰서</depPlace></item>
+      <item><atcId>S2026121200000005</atcId><fdSn>1</fdSn><fdPlace>해운대해수욕장</fdPlace><orgNm>부산해운대경찰서</orgNm><tel>02-000-0000</tel><csteSteNm>보관중</csteSteNm><depPlace>부산해운대경찰서</depPlace></item>
+      <item><atcId>S2026121500000006</atcId><fdSn>1</fdSn><fdPlace>강남역 출구</fdPlace><orgNm>서울강남경찰서</orgNm><tel>02-000-0000</tel><csteSteNm>보관중</csteSteNm><depPlace>서울강남경찰서</depPlace></item>
+      <item><atcId>S2026120300000007</atcId><fdSn>1</fdSn><fdPlace>버스정류장</fdPlace><orgNm>인천남동경찰서</orgNm><tel>02-000-0000</tel><csteSteNm>보관중</csteSteNm><depPlace>인천남동경찰서</depPlace></item>
+      <item><atcId>S2026121800000008</atcId><fdSn>1</fdSn><fdPlace>공영주차장</fdPlace><orgNm>대전서부경찰서</orgNm><tel>02-000-0000</tel><csteSteNm>보관중</csteSteNm><depPlace>대전서부경찰서</depPlace></item>
+      <item><atcId>S2026122000000009</atcId><fdSn>1</fdSn><fdPlace>광화문광장</fdPlace><orgNm>서울종로경찰서</orgNm><tel>02-000-0000</tel><csteSteNm>보관중</csteSteNm><depPlace>서울종로경찰서</depPlace></item>
+    </items>
+  </body>
+</response>
