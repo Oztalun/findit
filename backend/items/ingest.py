@@ -57,6 +57,18 @@ def ingest_record(client, record, category, region):
     if FoundItem.objects.filter(atc_id=atc_id, fd_sn=fd_sn).exists():
         return None
 
+    source = record.get("fdFilePathImg", "")
+    if "no_img" in source:  # the API's "no photo" placeholder
+        source = ""
+    photo = None
+    if source:
+        try:
+            photo = to_jpeg(client.get_image(source))
+        except (PoliceApiError, OSError, Image.DecompressionBombError) as error:
+            # Not stored, so the next run tries this item again.
+            logger.warning("Skipping %s-%s, photo failed: %s", atc_id, fd_sn, error)
+            return None
+
     item = FoundItem(
         atc_id=atc_id,
         fd_sn=fd_sn,
@@ -66,36 +78,39 @@ def ingest_record(client, record, category, region):
         region=region,
         found_date=found_date,
         place=record.get("depPlace", "")[:200],
+        image_url=source if source.startswith("http") else "",
     )
     try:
         apply_detail(item, client.get_detail(atc_id, fd_sn))
     except PoliceApiError as error:
         logger.warning("Detail lookup failed for %s-%s: %s", atc_id, fd_sn, error)
-
-    source = record.get("fdFilePathImg", "")
-    if source and "no_img" not in source:  # the API's "no photo" placeholder
-        item.image_url = source if source.startswith("http") else ""
-        try:
-            photo = to_jpeg(client.get_image(source))
-        except (PoliceApiError, OSError, Image.DecompressionBombError) as error:
-            logger.warning("No photo for %s-%s: %s", atc_id, fd_sn, error)
-        else:
-            with Image.open(io.BytesIO(photo)) as image:
-                item.embedding = to_blob(embed(image))
-            item.image.save(f"{atc_id}_{fd_sn}.jpg", ContentFile(photo), save=False)
+    if photo:
+        with Image.open(io.BytesIO(photo)) as image:
+            item.embedding = to_blob(embed(image))
+        item.image.save(f"{atc_id}_{fd_sn}.jpg", ContentFile(photo), save=False)
     item.save()
     return item
 
 
 def collect(client, start=None, end=None):
-    """Fetch every category/region pair and return the newly stored items."""
+    """Fetch every category/region pair and return the newly stored items.
+
+    A failing pair is logged and skipped. Raises only if every pair failed.
+    """
     from .codes import CATEGORIES, REGIONS
 
     created = []
+    failures = []
     for category in CATEGORIES:
         for region in REGIONS:
-            for record in client.list_items(category, region, start, end):
-                item = ingest_record(client, record, category, region)
-                if item:
-                    created.append(item)
+            try:
+                for record in client.list_items(category, region, start, end):
+                    item = ingest_record(client, record, category, region)
+                    if item:
+                        created.append(item)
+            except PoliceApiError as error:
+                logger.warning("List failed for %s/%s: %s", category, region, error)
+                failures.append(error)
+    if len(failures) == len(CATEGORIES) * len(REGIONS):
+        raise failures[-1]
     return created

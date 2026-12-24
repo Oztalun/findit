@@ -4,11 +4,12 @@ from io import StringIO
 from unittest import mock
 
 import requests
-from django.core.management import call_command
+from django.core.management import CommandError, call_command
 from django.test import TestCase, override_settings
 
 from items.models import FoundItem
-from items.police import PoliceApiError, PoliceClient, parse_items
+from items.ingest import collect
+from items.police import PoliceApiError, PoliceClient, SampleClient, parse_items
 
 OK = (
     "<response><header><resultCode>00</resultCode></header><body><items>"
@@ -100,3 +101,36 @@ class SyncItemsTests(TempMediaMixin, TestCase):
         item = FoundItem.objects.get()
         self.assertEqual((item.atc_id, item.category, item.region), ("F1", "PRH000", "LCA000"))
         self.assertFalse(item.image)
+
+
+class FailureTests(TempMediaMixin, TestCase):
+    def test_one_failing_list_call_does_not_stop_collection(self):
+        class Flaky(SampleClient):
+            def list_items(self, category, region, start=None, end=None):
+                if (category, region) == ("PRH000", "LCA000"):
+                    raise PoliceApiError("timeout")
+                return super().list_items(category, region)
+
+        with self.assertLogs("items.ingest", "WARNING"):
+            created = collect(Flaky())
+        # 9 samples, 2 of them in the failing pair.
+        self.assertEqual(len(created), 7)
+
+    @override_settings(POLICE_API_KEY="k")
+    def test_every_list_call_failing_is_an_error(self):
+        with mock.patch("items.police.requests.get", side_effect=requests.ConnectionError()):
+            with self.assertLogs("items.ingest", "WARNING"):
+                with self.assertRaises(CommandError):
+                    call_command("sync_items", stdout=StringIO())
+
+    def test_failed_photo_is_retried_on_the_next_run(self):
+        class NoPhotos(SampleClient):
+            def get_image(self, name):
+                raise PoliceApiError("timeout")
+
+        with self.assertLogs("items.ingest", "WARNING"):
+            self.assertEqual(collect(NoPhotos()), [])
+        self.assertEqual(FoundItem.objects.count(), 0)
+
+        self.assertEqual(len(collect(SampleClient())), 9)
+        self.assertFalse(FoundItem.objects.filter(embedding=None).exists())
