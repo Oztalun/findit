@@ -5,11 +5,17 @@ from functools import lru_cache
 import numpy as np
 from django.conf import settings
 from django.utils.module_loading import import_string
+from PIL import Image
 
 
 @lru_cache(maxsize=None)
 def _load(path):
     return import_string(path)()
+
+
+def preload():
+    """Load the model and run it once."""
+    embed(Image.new("RGB", (224, 224)))
 
 
 def embed(image):

@@ -55,6 +55,16 @@ class SearchSerializer(serializers.Serializer):
         return value
 
 
+class AlertSerializer(SearchSerializer):
+    email = serializers.EmailField(error_messages=messages("이메일 주소를 올바르게 입력해 주세요."))
+    consent = serializers.BooleanField(error_messages=messages("이메일 수집·이용에 동의해 주세요."))
+
+    def validate_consent(self, value):
+        if not value:
+            raise serializers.ValidationError("이메일 수집·이용에 동의해 주세요.")
+        return value
+
+
 class ItemSerializer(serializers.ModelSerializer):
     image_url = serializers.SerializerMethodField()
 

@@ -61,6 +61,27 @@ REST_FRAMEWORK = {
 
 POLICE_API_KEY = env("POLICE_API_KEY")
 EMBEDDER = "matching.clip.ClipEmbedder"
+FRONTEND_URL = env("FRONTEND_URL", "http://localhost:5173").rstrip("/")
+ALERT_SIMILARITY_THRESHOLD = float(env("ALERT_SIMILARITY_THRESHOLD", "0.88"))
+
+# Print e-mails to the console unless an SMTP server is configured.
+if env("EMAIL_HOST"):
+    MAILERS = {
+        "default": {
+            "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+            "OPTIONS": {
+                "host": env("EMAIL_HOST"),
+                "port": int(env("EMAIL_PORT", "587")),
+                "username": env("EMAIL_HOST_USER"),
+                "password": env("EMAIL_HOST_PASSWORD"),
+                "use_tls": env("EMAIL_USE_TLS", "true").lower() == "true",
+                "timeout": 15,
+            },
+        }
+    }
+else:
+    MAILERS = {"default": {"BACKEND": "django.core.mail.backends.console.EmailBackend"}}
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", "findit@localhost")
 
 # Keep uploads in memory so user photos are never written to disk.
 # The limit applies to the whole request: 3 photos of 10MB plus form fields.

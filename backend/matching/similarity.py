@@ -12,7 +12,3 @@ def best_similarities(queries, blobs):
     """
     stored = np.frombuffer(b"".join(blobs), dtype=np.float32).reshape(len(blobs), -1)
     return (stored @ np.asarray(queries, dtype=np.float32).T).max(axis=1)
-
-
-def split_blob(blob, count):
-    return np.frombuffer(bytes(blob), dtype=np.float32).reshape(count, -1)
